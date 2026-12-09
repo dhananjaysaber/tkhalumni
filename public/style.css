@@ -274,3 +274,34 @@ body[data-s="1"] .tlogo,body[data-s="2"] .tlogo{box-shadow:0 6px 20px rgba(61,17
 .cta.ghost{background:rgba(255,255,255,.08);color:#f3e2b3;border:1px solid #d9b865;box-shadow:none;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 .cta.ghost:hover{background:rgba(255,255,255,.16)}
 @media(max-width:560px){.ctas .cta{min-width:0;flex:1 1 140px;padding-left:18px;padding-right:18px}}
+
+/* v5: poster title card over school photo on page 1 */
+.bgfix{background:url(/assets/poster-top.png) center top/auto min(60vh,520px) no-repeat,linear-gradient(180deg,rgba(20,8,30,.45) 0%,rgba(20,8,30,.15) 40%,rgba(20,8,30,.7) 100%),url(/assets/school.jpg) center 62%/cover,#1d0a26;animation:none}
+#s-hero .fl,#s-hero .logo,#s-hero .eyebrow,#s-hero h1,#s-hero .rule,#s-hero .quote{display:none}
+#s-hero .hero{position:absolute;left:0;right:0;bottom:2.6vh;padding:0 16px;min-height:0}
+#s-hero .meta{margin:0;text-shadow:0 2px 10px rgba(0,0,0,.9)}
+#s-hero .cta{margin-top:clamp(12px,2vh,20px)}
+@media(max-width:760px){
+ .bgfix{background:url(/assets/poster-top.png) center 58px/auto 36vh no-repeat,linear-gradient(180deg,rgba(20,8,30,.5) 0%,rgba(20,8,30,.2) 45%,rgba(20,8,30,.8) 100%),url(/assets/school.jpg) 40% 70%/cover,#1d0a26}
+ #s-hero .hero{bottom:5vh}
+}
+
+/* v6: phones - keep the logo clear of the page headings */
+@media(max-width:760px){
+ .tlogo{top:calc(env(safe-area-inset-top,0px) + 6px)}
+ .tlogo img,.tlogo img{height:54px}
+ #s-day,#register{padding-top:calc(env(safe-area-inset-top,0px) + 82px)}
+}
+@media(max-width:760px) and (max-height:700px){
+ .tlogo img{height:50px}
+ #s-day,#register{padding-top:calc(env(safe-area-inset-top,0px) + 74px)}
+}
+
+/* v7: cream band behind the logo so scrolling content never runs under it; show page 2 button on phones */
+.topbar::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(env(safe-area-inset-top,0px) + 104px);background:linear-gradient(180deg,#faf5ee 0%,#faf5ee 72%,rgba(250,245,238,0) 100%);opacity:0;transition:opacity .5s;pointer-events:none;z-index:-1}
+body[data-s="1"] .topbar::before,body[data-s="2"] .topbar::before{opacity:1}
+@media(max-width:760px){
+ .topbar::before{height:calc(env(safe-area-inset-top,0px) + 72px)}
+ .dcta{display:block}
+}
+@media(max-width:760px) and (max-height:700px){.topbar::before{height:calc(env(safe-area-inset-top,0px) + 66px)}}
