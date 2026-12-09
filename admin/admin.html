@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reunion admin</title>
+<style>
+@font-face{font-family:"Cormorant";font-weight:600;src:url(/assets/fonts/cormorant-600.woff2) format("woff2")}
+@font-face{font-family:"Cormorant";font-weight:600;font-style:italic;src:url(/assets/fonts/cormorant-600i.woff2) format("woff2")}
+@font-face{font-family:"Jost";font-weight:400;src:url(/assets/fonts/jost-400.woff2) format("woff2")}
+@font-face{font-family:"Jost";font-weight:500;src:url(/assets/fonts/jost-500.woff2) format("woff2")}
+:root{--ink:#2a1230;--plum:#3d1140;--plum2:#5a1a57;--gold:#b8913a;--gold2:#d9b865;--cream:#fbf6ee;--line:#e9dccb;--serif:"Cormorant",Georgia,serif;--sans:"Jost",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--sans);background:var(--cream);color:var(--ink);font-size:14.5px}
+header{background:linear-gradient(160deg,#2a0a2d,#4a154a);color:#fff;padding:14px clamp(16px,3vw,34px);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;border-bottom:3px solid var(--gold)}
+.brand{display:flex;align-items:center;gap:16px}
+.brand .lg{background:rgba(255,250,243,.96);border-radius:10px;padding:4px 10px}
+.brand .lg img{display:block;height:50px;width:auto}
+header h1{margin:0;font-family:var(--serif);font-weight:600;font-size:28px;line-height:1}
+header h1 em{color:var(--gold2);font-weight:600}
+header h1 small{display:block;font-family:var(--sans);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold2);font-weight:500;margin-top:5px}
+header nav a{color:#e8d9b4;margin-left:18px;text-decoration:none;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+header nav a:hover{color:#fff}
+main{padding:22px clamp(16px,3vw,34px) 40px;max-width:1360px;margin:auto}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+.c{background:#fff;border:1px solid var(--line);padding:14px 16px;position:relative;box-shadow:0 10px 30px rgba(61,17,64,.06)}
+.c:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold2),var(--gold))}
+.c b{display:block;font-family:var(--sans);font-size:30px;line-height:1.15;color:var(--plum);font-weight:500}
+.c.wide{grid-column:span 2}
+.jk{display:flex;gap:8px;margin:2px 0 8px}
+.jt{flex:1;text-align:center;border:1px solid var(--line);background:#fbf6ee;padding:6px 4px 5px}
+.jt b{display:block;font-family:var(--sans);font-size:22px;line-height:1.1;color:#b9a9b9;font-weight:500}
+.jt i{display:block;font-style:normal;font-size:10.5px;letter-spacing:.06em;color:#6f5a6f}
+.jt.has{background:#fff;border-color:var(--gold)}.jt.has b{color:var(--plum)}
+.c span{color:#6f5a6f;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0;align-items:center}
+input,select,button,textarea{font:inherit;padding:9px 12px;border:1px solid #dccbd8;border-radius:2px;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
+button{cursor:pointer;transition:background .2s,border-color .2s}
+button:hover{border-color:var(--gold)}
+button.p{background:var(--plum);color:#fff;border-color:var(--plum)}
+button.p:hover{background:var(--plum2)}
+button.g{background:#1d6b46;color:#fff;border-color:#1d6b46}
+button.r{background:#fff;color:#a8281f;border-color:#e3b4b0}
+button.gold{background:linear-gradient(180deg,#e2c477,#b8913a);color:#2a1230;border-color:#b8913a;font-weight:500}
+.box{background:#fff;border:1px solid var(--line);padding:16px 18px;margin:0 0 16px;box-shadow:0 10px 30px rgba(61,17,64,.05)}
+.box h3{margin:0 0 8px;font-family:var(--serif);font-size:24px;font-weight:600;color:var(--plum)}
+.wrap{overflow:auto;background:#fff;border:1px solid var(--line);box-shadow:0 14px 40px rgba(61,17,64,.07)}
+table{border-collapse:collapse;width:100%;min-width:1040px}
+th,td{padding:11px 12px;text-align:left;border-bottom:1px solid #f1e8dc;vertical-align:top}
+th{background:#f6ecdc;font-size:11.5px;text-transform:uppercase;letter-spacing:.16em;color:var(--plum2);position:sticky;top:0;font-weight:500}
+.tag{display:inline-block;padding:3px 11px;border-radius:99px;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:500}
+.verified{background:#e1f2e7;color:#1d6b46}.pending{background:#fdeec5;color:#7a5200}.rejected{background:#f9dcd9;color:#a8281f}
+.flag{display:block;color:#a8281f;font-size:12px}
+td button{padding:5px 10px;font-size:12px;margin:0 4px 4px 0}
+.small{color:#6f5a6f;font-size:12px}
+#msg{margin:8px 0;font-weight:500}
+.regbar{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.pill{display:inline-block;padding:5px 14px;border-radius:99px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;font-size:12px}
+.pill.open{background:#e1f2e7;color:#1d6b46}.pill.closed{background:#f9dcd9;color:#a8281f}
+</style></head>
+<body>
+<header><div class="brand"><div class="lg"><img src="/assets/logo.png" alt=""></div><h1>Corridors <em>&amp;</em> Connections<small>Reunion registrations</small></h1></div><nav><a href="/admin/export.csv">Download Excel/CSV</a><a href="/admin/backup.json">Backup</a><a href="#" id="syncsheet">Re-send all to Google Sheet</a><a href="/admin/outbox" target="_blank">Test emails</a><a href="/">Open page</a></nav></header>
+<main>
+<div class="cards" id="cards"></div>
+<div class="box" id="regbox"><h3>Registration</h3>
+<div class="regbar"><span class="pill open" id="regpill">Open</span>
+<input id="regmsg" size="52" placeholder="Message shown when closed (optional)">
+<button class="gold" id="regtoggle">Close registration</button><span class="small" id="regnote"></span></div>
+<div class="small" style="margin-top:8px">Closing hides the form for new visitors and shows your message. People who already registered are not affected, and you can reopen any time.</div></div>
+<div class="box"><h3>Match payments with your bank statement</h3>
+<div class="small" style="margin-bottom:8px">Download the HDFC account statement as CSV or text, then upload it here. Registrations whose 12-digit reference number appears on a line with the right amount are marked <b>Verified</b>. No ticket is emailed yet: tick the boxes below and send when you are ready.</div>
+<input type="file" id="stmt" accept=".csv,.txt,.xls,text/csv,text/plain"> <button class="p" id="rec">Match now</button><div id="recres" class="small" style="margin-top:8px"></div></div>
+<div class="bar"><input id="q" placeholder="Search name, email, phone, reference no" size="36"><select id="sf"><option value="">All statuses</option><option value="pending">Pending</option><option value="verified">Verified</option><option value="rejected">Rejected</option><option value="unsent">Verified, ticket not emailed yet</option></select><span id="msg"></span></div>
+<div class="box" id="bulk" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><b id="selcount">0 selected</b>
+<button class="g" id="vsend">Verify and email tickets to selected</button>
+<button id="ssend">Email tickets (verified only)</button>
+<span class="small">Check each payment first (screenshot and bank statement), tick the boxes, then send. Each person gets a welcome message, the ticket in the email, and the PDF attached.</span><span id="bulkres" class="small"></span></div>
+<div class="wrap"><table><thead><tr><th><input type="checkbox" id="all" title="Select all shown"></th><th>Ticket</th><th>Name</th><th>Batch</th><th>Jacket</th><th>Contact</th><th>Payment</th><th>Status</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table></div>
+</main>
+<script>
+var data = [], fee = 0, picked = {};
+var $ = function (id) { return document.getElementById(id); };
+function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+function post(url, body) { return fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }).then(function (r) { return r.json(); }); }
+function load() {
+  fetch('/admin/api/list').then(function (r) { return r.json(); }).then(function (j) { data = j.items; fee = j.fee; render(); });
+}
+function cards() {
+  var live = data.filter(function (r) { return r.status !== 'rejected'; });
+  var sizes = {}, batches = {};
+  live.forEach(function (r) { sizes[r.jacket] = (sizes[r.jacket] || 0) + 1; batches[r.batch] = (batches[r.batch] || 0) + 1; });
+  var c = $('cards'); c.textContent = '';
+  function card(n, t) { var d = el('div', 'c'); var bb = el('b', '', n); if (String(n).length > 8) bb.style.fontSize = '15px'; d.appendChild(bb); d.appendChild(el('span', '', t)); c.appendChild(d); }
+  card(live.length, 'Registrations');
+  card(data.filter(function (r) { return r.status === 'verified'; }).length, 'Verified');
+  card(data.filter(function (r) { return r.status === 'pending'; }).length, 'Pending');
+  card(data.filter(function (r) { return r.checkedInAt; }).length, 'Checked in');
+  card('₹' + (data.filter(function (r) { return r.status === 'verified'; }).length * fee).toLocaleString('en-IN'), 'Verified collection');
+  (function () {
+    var d = el('div', 'c wide'); var row = el('div', 'jk');
+    ['S', 'M', 'L', 'XL', 'XXL'].forEach(function (z) {
+      var t = el('div', 'jt' + (sizes[z] ? ' has' : '')); t.appendChild(el('b', '', String(sizes[z] || 0))); t.appendChild(el('i', '', z)); row.appendChild(t);
+    });
+    d.appendChild(row); d.appendChild(el('span', '', 'Jackets to order (' + live.length + ' total)')); c.appendChild(d);
+  })();
+  (function () {
+    var d = el('div', 'c wide'); var row = el('div', 'jk');
+    ['2021-22', '2022-23', '2023-24', '2024-25', '2025-26'].forEach(function (z) {
+      var t = el('div', 'jt' + (batches[z] ? ' has' : '')); t.appendChild(el('b', '', String(batches[z] || 0))); t.appendChild(el('i', '', z)); row.appendChild(t);
+    });
+    d.appendChild(row); d.appendChild(el('span', '', 'Registrations by batch')); c.appendChild(d);
+  })();
+}
+function render() {
+  cards();
+  var q = $('q').value.toLowerCase(), sf = $('sf').value, tb = $('rows'); tb.textContent = '';
+  data.slice().reverse().forEach(function (r) {
+    var hay = [r.firstName, r.lastName, r.email, r.phone, r.utr, r.ticketNo].join(' ').toLowerCase();
+    if (q && hay.indexOf(q) < 0) return; if (sf === 'unsent') { if (r.status !== 'verified' || r.ticketSentAt) return; } else if (sf && r.status !== sf) return;
+    var tr = el('tr');
+    var cbx = el('td'); var cb = el('input'); cb.type = 'checkbox'; cb.className = 'pick'; cb.checked = !!picked[r.id]; cb.onchange = function () { if (cb.checked) picked[r.id] = 1; else delete picked[r.id]; count(); }; cbx.appendChild(cb); tr.appendChild(cbx);
+    var t = el('td'); t.appendChild(el('b', '', r.ticketNo)); t.appendChild(el('div', 'small', new Date(r.createdAt).toLocaleString('en-IN'))); tr.appendChild(t);
+    tr.appendChild(el('td', '', r.firstName + ' ' + r.lastName));
+    tr.appendChild(el('td', '', r.batch)); tr.appendChild(el('td', '', r.jacket));
+    var c = el('td'); c.appendChild(el('div', '', r.email)); c.appendChild(el('div', 'small', r.phone)); tr.appendChild(c);
+    var p = el('td'); p.appendChild(el('div', '', 'UTR ' + r.utr)); if (r.transactionId) p.appendChild(el('div', 'small', 'Txn ID ' + r.transactionId)); p.appendChild(el('div', 'small', r.upiId + ' · ' + r.payDate));
+    (r.flags || []).forEach(function (f) { p.appendChild(el('span', 'flag', '⚠ ' + f)); }); tr.appendChild(p);
+    var s = el('td'); s.appendChild(el('span', 'tag ' + r.status, r.status));
+    if (r.status === 'verified') s.appendChild(el('div', 'small', r.ticketSentAt ? 'Ticket emailed ' + new Date(r.ticketSentAt).toLocaleString('en-IN') : 'Ticket not emailed yet'));
+    if (r.checkedInAt) s.appendChild(el('div', 'small', 'Checked in ' + new Date(r.checkedInAt).toLocaleTimeString('en-IN')));
+    if (r.note) s.appendChild(el('div', 'small', r.note)); tr.appendChild(s);
+    var a = el('td');
+    var shot = el('button', '', 'Screenshot'); shot.onclick = function () { window.open('/admin/screenshot/' + r.id, '_blank'); }; a.appendChild(shot);
+    if (r.status !== 'verified') { var v = el('button', 'g', 'Verify'); v.onclick = function () { setStatus(r, 'verified'); }; a.appendChild(v); }
+    if (r.status !== 'rejected') { var x = el('button', 'r', 'Reject'); x.onclick = function () { var n = prompt('Reason (optional)'); if (n !== null) setStatus(r, 'rejected', n); }; a.appendChild(x); }
+    if (r.status === 'verified' && !r.checkedInAt) { var ci = el('button', 'p', 'Check in'); ci.onclick = function () { post('/admin/api/checkin', { id: r.id }).then(load); }; a.appendChild(ci); }
+    if (r.checkedInAt) { var un = el('button', '', 'Undo check-in'); un.onclick = function () { post('/admin/api/checkin', { id: r.id, undo: true }).then(load); }; a.appendChild(un); }
+    var rs = el('button', '', (r.ticketSentAt ? 'Resend ticket' : 'Email ticket')); rs.onclick = function () { post('/admin/api/resend', { id: r.id }).then(function (j) { flash(j.ok ? 'Email sent' : (j.error || 'Failed')); }); }; a.appendChild(rs);
+    tr.appendChild(a); tb.appendChild(tr);
+  });
+}
+function count() { var n = Object.keys(picked).length; $('selcount').textContent = n + ' selected'; }
+$('all').onchange = function () { var on = this.checked; document.querySelectorAll('.pick').forEach(function (c) { c.checked = on; c.onchange(); }); };
+function bulk(verify) {
+  var ids = Object.keys(picked).map(Number); if (!ids.length) { $('bulkres').textContent = 'Tick at least one person first.'; return; }
+  if (!confirm((verify ? 'Mark ' + ids.length + ' as verified and email their tickets?' : 'Email tickets to the verified people among the ' + ids.length + ' selected?'))) return;
+  var done = { sent: [], failed: [], skipped: [] }, i = 0;
+  (function next() {
+    if (i >= ids.length) { picked = {}; count(); $('bulkres').textContent = 'Sent ' + done.sent.length + (done.failed.length ? ' | Failed: ' + done.failed.join(', ') : '') + (done.skipped.length ? ' | Skipped: ' + done.skipped.join(', ') : ''); load(); return; }
+    $('bulkres').textContent = 'Sending ' + Math.min(i + 5, ids.length) + ' of ' + ids.length + '...';
+    post('/admin/api/send-tickets', { ids: ids.slice(i, i + 5), verify: verify }).then(function (j) {
+      ['sent', 'failed', 'skipped'].forEach(function (k) { done[k] = done[k].concat(j[k] || []); }); i += 5; next();
+    }).catch(function () { done.failed.push('network error'); i += 5; next(); });
+  })();
+}
+$('vsend').onclick = function () { bulk(true); }; $('ssend').onclick = function () { bulk(false); };
+function setStatus(r, status, note) { post('/admin/api/status', { id: r.id, status: status, note: note || '' }).then(load); }
+function flash(t) { $('msg').textContent = t; setTimeout(function () { $('msg').textContent = ''; }, 3000); }
+$('q').oninput = render; $('sf').onchange = render;
+$('rec').onclick = function () {
+  var f = $('stmt').files[0]; if (!f) { $('recres').textContent = 'Choose the statement file first.'; return; }
+  var fd = new FormData(); fd.append('statement', f);
+  fetch('/admin/api/reconcile', { method: 'POST', body: fd }).then(function (r) { return r.json(); }).then(function (j) {
+    if (j.error) { $('recres').textContent = j.error; return; }
+    $('recres').textContent = 'Verified: ' + j.verified.length + (j.amountMismatch.length ? ' | Found but amount differs: ' + j.amountMismatch.join(', ') : '') + (j.notFound.length ? ' | Not on the statement yet: ' + j.notFound.length : '');
+    load();
+  });
+};
+load(); setInterval(load, 30000);
+document.getElementById('syncsheet').onclick = function (ev) {
+  ev.preventDefault();
+  fetch('/admin/api/sheet-sync', { method: 'POST' }).then(function (r) { return r.json(); }).then(function (j) {
+    alert(j.ok ? 'Sent ' + j.count + ' registrations to the Google Sheet.' : (j.error || 'Could not reach the Google Sheet.'));
+  }).catch(function () { alert('Could not reach the Google Sheet.'); });
+};
+
+var regClosed = false;
+function loadReg() { fetch('/admin/api/registration').then(function (r) { return r.json(); }).then(function (j) {
+  regClosed = !!j.closed; $('regpill').textContent = regClosed ? 'Closed' : 'Open'; $('regpill').className = 'pill ' + (regClosed ? 'closed' : 'open');
+  $('regtoggle').textContent = regClosed ? 'Open registration' : 'Close registration'; if (document.activeElement !== $('regmsg')) $('regmsg').value = j.message || '';
+  $('regnote').textContent = j.auto ? 'Also closed automatically by the date set in Netlify.' : '';
+}); }
+$('regtoggle').onclick = function () {
+  if (!confirm(regClosed ? 'Open registration for everyone?' : 'Close registration now? New visitors will see your message instead of the form.')) return;
+  post('/admin/api/registration', { closed: !regClosed, message: $('regmsg').value }).then(loadReg);
+};
+loadReg();
+</script></body></html>

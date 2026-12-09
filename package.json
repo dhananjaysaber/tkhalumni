@@ -1,0 +1,27 @@
+{
+  "name": "alumni-reunion-netlify",
+  "version": "2.0.0",
+  "description": "Corridors and Connections - Grand Alumni Reunion registration and ticket site (Netlify edition)",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "netlify dev",
+    "build": "node scripts/gen-assets.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.12",
+    "nodemailer": "^10.6.5",
+    "pdfkit": "^0.21.0",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "@tesseract.js-data/eng": "^1.0.0",
+    "netlify-cli": "^27.24.0",
+    "sharp": "^0.35.6",
+    "tesseract.js": "^7.0.0",
+    "tesseract.js-core": "^7.0.0"
+  }
+}
