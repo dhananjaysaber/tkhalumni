@@ -267,3 +267,10 @@ body[data-s="1"] .tlogo,body[data-s="2"] .tlogo{box-shadow:0 6px 20px rgba(61,17
 #s-day,#register{padding-top:98px}
 @media(max-width:760px){.tlogo img{height:64px}#s-day,#register{padding-top:74px}}
 @media(max-height:700px){.tlogo img{height:72px}#s-day,#register{padding-top:82px}}
+
+/* v4: two hero buttons */
+.ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.ctas .cta{min-width:170px;text-align:center}
+.cta.ghost{background:rgba(255,255,255,.08);color:#f3e2b3;border:1px solid #d9b865;box-shadow:none;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.cta.ghost:hover{background:rgba(255,255,255,.16)}
+@media(max-width:560px){.ctas .cta{min-width:0;flex:1 1 140px;padding-left:18px;padding-right:18px}}
